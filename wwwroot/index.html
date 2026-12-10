@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153a60">
+  <meta name="description" content="Camalig Community College staff records and DTR demo">
+  <title>Camalig | Staff Records &amp; DTR</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <section id="public-screen" class="public-screen">
+    <header class="public-topbar">
+      <a class="brand public-brand" href="/" aria-label="Camalig public attendance">
+        <span class="brand-icon" aria-hidden="true">C</span>
+        <span><strong>CAMALIG</strong><small>COMMUNITY COLLEGE</small></span>
+      </a>
+      <button id="public-login-button" class="button button-outline" type="button">Staff sign in</button>
+    </header>
+    <main class="public-main">
+      <section class="public-hero">
+        <p class="eyebrow">STAFF SERVICES</p>
+        <h1>Welcome to Camalig</h1>
+        <p>Tap your registered staff card to record today's attendance.</p>
+      </section>
+      <div class="public-grid">
+        <section class="panel public-scan-panel">
+          <div class="panel-head"><h2>Tap-and-go attendance</h2><span class="pill gray">RFID</span></div>
+          <div class="panel-body">
+            <p class="muted">Tap your registered card once. The kiosk automatically records TIME IN or TIME OUT.</p>
+            <form id="public-scan-form" class="scan-form">
+              <label for="public-scan-card">Card reader<small>Ready for a card tap. Keep this field focused.</small></label>
+              <input id="public-scan-card" name="cardUid" type="text" maxlength="128" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ready for card tap" required>
+              <p class="form-help">The scan submits automatically when the reader finishes entering the card value.</p>
+              <p id="public-scan-message" class="form-error" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+        </section>
+        <aside class="panel public-info-panel">
+          <div class="panel-head"><h2>Before you tap</h2></div>
+          <div class="panel-body">
+            <ul class="public-guidance">
+              <li>Use this kiosk only on the college's secured campus network.</li>
+              <li>Card scans are for attendance only; a card can be copied and does not prove who is holding it.</li>
+              <li>The first tap is IN; the next is OUT. Wait 10 seconds between taps, and make sure OUT is in a later minute. Only one pair per day is supported.</li>
+              <li>If a scan fails or you need a correction, contact HR.</li>
+            </ul>
+            <p class="public-demo-note">Demo system · Use fictional data only · HR policy review required</p>
+          </div>
+        </aside>
+      </div>
+      <footer class="public-footer">Camalig Community College · Staff attendance</footer>
+    </main>
+  </section>
+
+  <section id="login-screen" class="login-screen" hidden>
+    <div class="login-card">
+      <a class="brand login-brand" href="/" aria-label="Camalig home">
+        <span class="brand-icon" aria-hidden="true">C</span>
+        <span><strong>CAMALIG</strong><small>Staff Records &amp; DTR</small></span>
+      </a>
+      <p class="eyebrow">LOCAL STAFF PORTAL</p>
+      <h1>Welcome back</h1>
+      <p class="muted">Sign in with the account created by your HR administrator.</p>
+      <div id="setup-notice" class="notice notice-warn" hidden></div>
+      <form id="login-form" class="form-stack">
+        <label>Username<input name="username" autocomplete="username" maxlength="80" required></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" maxlength="256" required></label>
+        <button class="button button-primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        <p id="login-error" class="form-error" role="alert"></p>
+      </form>
+      <p class="login-foot">Demo build · Use fictional information only</p>
+      <button id="back-to-public" class="button button-quiet login-back" type="button">← Back to public page</button>
+    </div>
+  </section>
+
+  <div id="app-shell" class="app-shell" hidden>
+    <aside id="sidebar" class="sidebar">
+      <a class="brand" href="#" data-page="home">
+        <span class="brand-icon" aria-hidden="true">C</span>
+        <span><strong>CAMALIG</strong><small>STAFF MANAGEMENT</small></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav id="navigation" class="navigation" aria-label="Main navigation">
+        <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>Overview</button>
+        <button class="nav-item" data-page="announcements"><span class="nav-icon">▤</span>Announcements</button>
+        <button class="nav-item" data-page="attendance"><span class="nav-icon">◷</span>DTR &amp; attendance</button>
+        <button class="nav-item" data-page="scanner" data-role="HR/Admin"><span class="nav-icon">⌖</span>Scan kiosk</button>
+        <button class="nav-item" data-page="employees" data-role="HR/Admin"><span class="nav-icon">♙</span>Employees</button>
+        <button class="nav-item" data-page="leave"><span class="nav-icon">▣</span>Leave requests</button>
+        <button class="nav-item" data-page="calendar"><span class="nav-icon">▦</span>Calendar</button>
+        <button class="nav-item" data-page="account"><span class="nav-icon">♙</span>Account management</button>
+      </nav>
+      <div class="side-bottom">
+        <div class="demo-callout"><span class="status-dot"></span><span><strong>Demo environment</strong><small>Local data · not production</small></span></div>
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Setup &amp; security</button>
+      </div>
+    </aside>
+
+    <div class="main-column">
+      <header class="topbar">
+        <button id="menu-button" class="icon-button mobile-menu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>Camalig Community College</span><span class="crumb-slash">/</span><strong id="page-title">Overview</strong></div>
+        <div class="top-actions">
+          <span class="local-status"><span class="status-dot"></span>Local</span>
+          <span id="user-badge" class="user-badge"></span>
+          <button id="logout-button" class="button button-quiet">Sign out</button>
+        </div>
+      </header>
+      <main id="main-content" class="content" tabindex="-1"></main>
+      <footer class="footer"><span>CAMALIG</span><span>Staff Records &amp; DTR · Local demo</span><span>HR review required before operational use</span></footer>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
